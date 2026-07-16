@@ -1,0 +1,7 @@
+#!/bin/bash
+yum install httpd -y
+service httpd start
+chkconfig httpd on
+sudo systemctl stop firewalld
+echo "Hello Cloudgurus!!" > /var/www/html/index.html
+yum update -y

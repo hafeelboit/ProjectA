@@ -1,0 +1,362 @@
+Agenda Day 10
+=============
+1. Containers
+2. Kubernetes
+==================
+
+
+Problem statement
+==================
+1. Utilizing server resources to great extent
+2. Run 1 app on 1 physical server which doesnt make our server fully utilized
+3. We can make use of shared server concept but there is a problem.
+
+server1
+
+App1
+	Dep1
+	Dep2
+	Dep3
+App2
+	Dep4
+	Dep5
+	Dep6
+App3
+	Dep1
+	Dep5
+	Dep7
+	Dep8
+
+server2
+
+App3
+	Dep1
+	Dep7
+	Dep8
+	Dep5
+
+Virtualization Era:
+===================
+
+1. On physical server, I can install hypervisor, I can run multiple VMs
+2. Utilizing the server resources on VM is also a bigger challenge
+3. I can run multiple apps on single physical server/single virtual machine but its possible that process of one app may interfere with process of another app.
+3. Each VM uses its own OS license
+4. Each VM needs its own set of maintenance activity
+6. The app when we are migrating to another server, managing and maintaining dependencies is a bigger challenge.
+
+
+Containers
+===========
+Container is a concept
+	- Docker is an implementation of containers
+	- Docker is a company that provides us with SDKs to package our app as DOCKER CONTAINERS
+	- Docker is a company that provides us with docker/container runtime
+	- Its because of containers runtime we are able to run our app in isolated environment called as container
+
+
+
+
+
+Container Runtime
+=================
+A framework on top of which you can be able to create containers and run the apps with their dependencies in it in the complete isolated environment.
+
+
+Windows base image/Linux base image
+====================================
+A very basic version of an OS that has bare minimal dependencies for running your app and its due to this it makes our app light weight.
+
+
+Important Points
+================
+1. Windows containers can only run on Windows kernel
+2. Linux containers can only run on Linux kernel
+
+
+
+These containers are created from an image and that image has all sets of dependencies already installed and taken care. In order to store these container images, you can make use of something called as container registry.
+
+
+Container registry
+==================
+	- Central repo to store container images (private/public)
+	- Docker hub/ AWS ECR/ ACR (Azure container registry)/GCR (Google container registry)
+
+====================
+
+Environment setup
+=================
+1. You need atleast windows 10 pro or above running on your machine to create images for docker containers
+2. account on hub.docker.com
+3. You need Hyper-v/virtualization feature enabled.
+4. You have to install docker desktop for windows
+
+I can package my application in something called as container after installing all dependency, etc n create its image, put it in repository n finally I can create number of containers.
+
+In order to do this, I would need to install some software on OS called as container runtime n that allows me to run n number of containers on top of it. The best about this architecture is it's not using full OS image but using very light weight version of an OS called as base image.
+
+Remember: windows containers can only run on windows kernel n linux container can only run on Linux kernel.
+
+ The advantage over here is you need very minimal maintenance on container instances as it's very light weight version of an OS.
+
+Now, in order to package your application as containerized application, you need following things installed on your machine:
+
+1. Windows 10 pro n above
+2. Hyper-v
+3. Docker desktop for windows
+
+Once that's done, it installs docker runtime on your machine that can allow you to create n run container instances.
+======================================================================================================================
+
+Other companies providing SDK's like docker
+=======================================
+Artifactory Docker Registry.
+LXC (Linux)
+Hyper-V and Windows Containers.
+rkt (works with Kubernetes)
+Podman (open-source container engine)
+runC (portability solution)
+containerd (a container runtime
+
+
+https://jfrog.com/knowledge-base/the-basics-7-alternatives-to-docker-all-in-one-solutions-and-standalone-container-tools/
+===============================================================
+
+
+===============================================================================================================
+OS+app code with container is hardly 100+ MBs
+
+whereas full OS+App code =in many GBs
+
+This is a huge change
+
+Also to reboot these containers can take only few seconds compared to few minutes or hours. That is also a big advantage.
+
+
+steps: 
+1. create win 10 vm
+2. install visual studio community 2022
+3. install docker desktop for windows
+4. install azure cli
+5. install kubectl
+6. login to hub.docker.com with an account you have created
+
+actual process for development
+
+1. open visual studio
+2. create new project specifying app you want to develop along with framework
+3. in this ex. we will develop app to be hosted on linux containers
+4. we are using .net core here
+just at bottom of your system on right you will see the docker icon, make sure its using linux runtime
+\switch to windows containers means its running linux kernel
+
+
+=======================================================================================================
+Container Lab Steps (2nd Method)
+===================
+
+1. pull from public Repo
+
+2. Customize Locally
+
+3. Test it Locally
+
+4. Package
+
+5. Push it Repository (ACR, ECR,GCR)
+
+6. pull image and create container instance.
+
+
+
+==================================================================================================
+
+
+Run the images in Azure
+=======================
+
+1. Azure container Instances
+=========================
+Service in Azure which can run individual container instances (by pointing to the container image which is present in ACR/ Docker hub)
+
+You should create Instance when necessary and delete it when done
+	- Example - Background job running at 10 PM
+			- In this scenario at 10 PM automatically create ACI. ONce you are done, delete ACI.
+
+2. Azure App service
+======================
+	- If you have Windows images to run, use Windows ASP
+	- If you have Linux images to run, use Linux ASP
+	- Then you dont have to specify runtime, because runtime is now inside your container image
+========================================================================================================
+
+Scalability/ High Availability
+==================================
+
+Options
+
+	- Load Balancer: Point ACI
+	- Azure Kubernetes service
+		- Scalability, High availability, Fault tolerance
+
+
+
+Kubernetes
+===============
+
+
+Cluster
+=======
+	- Group of machines that are managed together
+	- Take care of deployment
+
+Cluster Manager
+===============
+	- It handles all the worker inside the cluster
+
+
+Worker/Node
+===========
+	- Actual container instance will run on the worker
+	- Example 
+		- Worker node has Ubuntu OS
+		- It also has Docker Runtime
+		- Then it can run container instance on that machine
+		- If its a linux machine then you can run Linux container images
+
+Kubelet
+==========
+	- Kubelet is like a windows service running on the node
+	- It will take the request from the cluster manager
+	- Download the image from the container registry and create an instance
+	- Then that instance run on the worker node
+
+Pod
+===
+	- Pod is the fundamental unit of deployment in K8s
+	- Logical grouping
+
+
+===================
+What is kubernetes?
+Production-Grade Container Orchestration
+Automated container deployment(manages num of container instances for us), scaling(it auto scales based on load), and management (takes care of managing nodes for us)
+
+Kubernetes architecture
+: It consist of Kubernetes cluster, nodes/workers, kubelet process, etc.
+
+In order to run container instances, we need container run time to be running.
+
+Cluster manager: It manages our nodes/workers. It also receives instructions from us in the form of desired state configuration file (YAML FILE)
+
+On nodes/workers, we will have container runtime always installed by MS. Because of having container runtime installed, we are able to run container app instances easily on these nodes/workers.
+
+
+Kubelet process: Its a process which is running on every node/worker. The purpose of this is to take the instructions from cluster manager, downloads the image and creates new conatiner instance on nodes/workers.
+
+In case one of nodes/workers goes down, cluster manager will talk to kubelet process and will instruct them to create additional instance on another node/worker based on available resources, a new instance would be created on another node/worker.
+
+Pod
+===
+	- Pod is the fundamental unit of deployment in K8s
+	- Logical grouping
+	- You can multiple instances in same pod but for high availability, its recommended to run apps in separate pods.
+
+
+- Download the image from the container registry and create an instance in order for it to do it, we need service principle which will have a right on container registry so it can download image and run it as a container instance on node. Kubelet process uses this service principle.
+
+Networking betweeen the pods is provided either via Azure network policy or by a third party platform i.e. calico.
+
+Steps
+=====
+1. Create the AKS Cluster
+2. Give permission to K8S On container registry
+3. Create the config file (DSC)
+4. Pass the config file to cluster manager (API)
+
+
+https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest&tabs=azure-cli
+
+to download and install cli
+
+
+
+
+
+Kubernetes
+===========
+
+1. Create Kubernetes service in azure portal with service principal enabled or System Assigned Managed Identity.
+
+
+2. If you are doing it with service principal enabled thenonly do this step otherwise not, 
+Use the service  principle and grant that user access to container registry. grant him access as reader.
+   If k8s wants to access the image, it must have rights on container registry
+	- To give permission to K8s on container registry
+		1. Go to container registry -> IAM (Access control) - Role assignment
+		2. Give permission to k8s on container registry
+			- Select the reader role
+			- select the myakscluster
+
+
+3. Login to azure account
+az login --tenant[tenantid] # this will login to azure account
+
+4. Now login to kubernetes cluster 
+az aks get-credentials --resource-group RG1 --name myaks00009
+
+5. Once you are logged in, use below to find number of nodes and pods we are running
+kubectl get nodes
+kubectl get pods
+
+6. Now pass on desired state config file to cluster manager 
+kubectl apply -f "C:\temp\deploymentconfig.yaml"
+
+7. Congratulations we have service up and running now.
+kubectl get service my-service1 --watch
+
+
+#-----------------------------------------------------------
+# Commands for Kubernetes
+#-----------------------------------------------------------
+
+az login
+
+az aks get-credentials --resource-group RG1 --name myaks00009
+
+kubectl get nodes
+
+kubectl get pods
+
+kubectl apply -f "C:\temp\deploymentconfig.yaml"
+
+kubectl get service my-service1 --watch
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

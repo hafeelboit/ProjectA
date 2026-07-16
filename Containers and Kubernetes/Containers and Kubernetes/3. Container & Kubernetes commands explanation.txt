@@ -1,0 +1,128 @@
+﻿https://docs.microsoft.com/en-us/cli/azure/install-azure-cli-windows?view=azure-cli-latest&tabs=azure-cli
+
+to download and install cli
+
+
+Containers
+==========
+
+
+1. az login --tenant[tenantid] # this will login to azure account
+
+2. Create Container Registry
+
+
+3. az acr login --name myacr00009   # this will login to the container registry
+
+4. docker pull nginx    # This will pull the nginx image from dockerhub
+
+5. docker run -it --rm -p 8080:80 nginx  # This will run the container instance locally on my machine
+
+6. Try accessing the application on your local machine url: http://localhost:8080
+
+7. Enable admin user in the container registry under access keys
+
+
+
+8. docker tag nginx myacr00009.azurecr.io/samples/nginx   #  This will assign tag to my container registry
+
+9. docker push myacr00009.azurecr.io/samples/nginx  # This will push the container image to azure container registry
+
+
+10. under the container registry, in the repository, create new container instance.
+
+11. Go to container instance service and copy the public ip and paste in browser the nginx page will be displayed.
+
+
+
+
+
+
+
+========================================================================================================================
+
+
+Kubernetes
+===========
+
+1. Create Kubernetes service in azure portal with service principal enabled or System Assigned Managed Identity.
+
+
+2. If you are doing it with service principal enabled then only do this step otherwise not, 
+Use the service  principle and grant that user access to container registry. grant him access as reader.
+   If k8s wants to access the image, it must have rights on container registry
+	- To give permission to K8s on container registry
+		1. Go to container registry -> IAM (Access control) - Role assignment
+		2. Give permission to k8s on container registry
+			- Select the reader role
+			- select the myakscluster
+
+
+3. Login to azure account
+az login --tenant[tenantid] # this will login to azure account
+
+4. Now login to kubernetes cluster 
+az aks get-credentials --resource-group RG1 --name myaks00009
+
+5. Once you are logged in, use below to find number of nodes and pods we are running
+kubectl get nodes
+kubectl get pods
+
+6. Now pass on desired state config file to cluster manager 
+kubectl apply -f "C:\temp\deploymentconfig.yaml"
+
+7. Congratulations we have service up and running now.
+kubectl get service my-service1 --watch
+
+
+#-----------------------------------------------------------
+# Commands for Kubernetes
+#-----------------------------------------------------------
+
+az login
+
+az aks get-credentials --resource-group RG1 --name myaks00009
+
+kubectl get nodes
+
+kubectl get pods
+
+kubectl apply -f "C:\temp\deploymentconfig.yaml"
+
+kubectl get service my-service1 --watch
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

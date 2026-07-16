@@ -1,0 +1,16 @@
+﻿#-----------------------------------------------------------# Commands for Containers#-----------------------------------------------------------
+
+az login --tenant[tenantid]
+
+az acr login --name myacr00009
+
+docker pull nginx
+
+docker run -it --rm -p 8080:80 nginx
+
+docker tag nginx myacr00009.azurecr.io/samples/nginx
+
+docker push myacr00009.azurecr.io/samples/nginx
+
+#-----------------------------------------------------------# Commands for Kubernetes#-----------------------------------------------------------az loginaz aks get-credentials --resource-group RG1 --name myaks00009kubectl get nodeskubectl get podskubectl apply -f "C:\temp\deploymentconfig.yaml"kubectl get service my-service1 --watch
+

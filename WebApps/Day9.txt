@@ -1,0 +1,100 @@
+Web Apps
+---------
+Web Apps are one of the most widely used Azure service that enables us to host our web applications in Azure.
+
+It can host a User Interactive application or even a backend service like a WCF Service or Web APIs.
+
+With Web Apps, we can leverage the power of Microsoft Azure and build a multi-functional, immensely scalable, highly secured and seamlessly accessible internet or intranet-based applications.
+
+What we need to do is to push our application package into the web app and Azure App Service will take care of anything and everything required to keep it running.
+
+The most important advantage of using a web application is that we need not worry about the infrastructure plumbing that may be required to host the application.
+
+In a tradition web hosting, we need to make sure that Server is up, OS is updated and IIS is running.
+
+But in case of web apps, Azure Service fabric makes sure that web app is allocated with all required computing power and resources.
+Azure runs a magical abstraction piece called the Azure Service Fabric. This is the magic that abstracts server resources for you and makes sure that when a server fails, your app keeps running on another server.
+
+Features of Web Apps
+Auto Scale
+
+Easy Deployments
+
+Language Choice
+
+Security
+
+Diagnostics
+
+Azure App service Types
+=======================
+1. Web Apps
+2. Mobile Apps
+3. Logic Apps
+4. API Apps
+5. Function app
+
+
+App service Plan
+==================
+	- Provides you with underlying infrastructure (It can be runnig 1 or more VM instances)
+	- PaaS, No patching, No updates, NO OS management
+	- No RDP/SSH
+	- No changes can be done to underlying infrastructure
+	- Scaling of ASP can be done by manual scaling/auto scaling.
+	- Atleast one VM instance would be running inside ASP. ASP cannot run with zero instance.
+
+ACU (Azure compute unit)
+	- Its combination of CPU/IOPS/Network bandwidth
+	- 100 ACU ~ 1 core
+	- You pay for every ACU
+
+
+========================
+App deployment
+
+1. VM: Deploy an app there.
+	- Need to manage the server/OS
+2. App service: deploy an app there.
+	- No need to manage the server
+	- Code/Docker container
+3. Microservices app: Using containers(Assuming your developer has broken a big app (monolithic app) to microervices (breaking down big app into small components))
+	- Containers (AKS)- No server mgmt, app code deployment is faster, you can integrate CI/CD Pipeline much efficiently . Fully auto manged by using kubernetes
+
+========================
+
+Scaling options
+===============
+1. Scale up: vertical scaling: here you increase/decrease the sizing of your app service plan
+
+2. Scale out: Horizontal scaling: Here you are increasing number of instance count.
+
+
+============
+
+DNS Zone
+
+When you create DNS Zone in Azure, 2 records created by default:
+1. SOA : Start of authroity: primary dns server which is responsible for resolving domain names for us.
+2. NS: Name server record: primary+secondary dns server
+3. TXT: Text record: helps us to validate our domain names that we are owners of domain names.
+4. A: Host record: helps us to resolves names to an IP Address
+
+===================================================================
+
+Steps to create custom Domain Name
+-----------------------------------
+1. create a public DNS zone in azure dns with a domain name (eg. cloudlearners.ga) that you have registered with a domain registrar eg freenom, godaddy, bigrock etc.
+
+2. copy the NS records from Azure DNS to Freenom in management tools--- then nameservers in freenom.
+
+3. Add a custom domain name in Webapps with this DNS name i.e eg: cloudlearners.ga
+
+4. Try to validate---- Domain name will be validated but not the domain ownership,but you will get the TXT and A records names and values there, so, then copy the TXT and A records names and values and create TXT and A records in Azure DNS Zone in cloudlearners.ga and paste those there and then agin try to validate cutom dns zone in webapps and you will succeed after some time.
+
+5. you can then access this website with the custom domain name.  
+
+
+
+
+

@@ -1,0 +1,79 @@
+scenario
+
+TCS/UDP: Azure Load balancer now supports lb across same region+across different regions.
+
+Layer 4 of OSI layer
+=======================
+
+scenario 2
+
+Load balancer/ WAF Service /HTTP/HTTPS/SSL termination/Path  based routing/domain based routing: In same region
+
+Application Gateway
+
+Layer 7 of OSI layer
+=================
+Scenario 3
+
+Load balancer based on domain names+HA across geographic locations+ active passive kind of environments+routing requests based on geographic location of users
+
+Azure traffic manager
+
+DNS Layer (Layer 7)
+
+=================
+Scanrio 4
+
+Load balancer service based on http/https traffic+ lb across geographic locations+path based routing/Can help you with accelerating app performance by making use of sending request to nearest endpoints.
+
+Azure front door
+
+Layer 7 of OSI layer
+
+
+===================================
+
+Azure load balancer
+
+3 tier app
+
+Front end tier 2 servers -- 1 unit of workload  --- Hello world
+Middle tier 2 servers ---1 unit of workload---- YAHOO
+Backend tier 2 servers ---- 1 unit of workload----DBs
+
+How many availability sets I would need? And how many Load balancers I would need?
+
+3 av sets
+3 load balancers
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

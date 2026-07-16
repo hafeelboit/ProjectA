@@ -1,0 +1,16 @@
+RTO: Recovery time objective: How much time it will take after failure to restore my VM/App to original place. 1 Hour. 
+RPO: How much data loss you/your business can sustain before you land up in compliance issues. 30 mins
+
+10 am
+10.30 am : disaster
+30 mins data loss
+9.30 am disaster
+23.5 hours
+
+Rule of thumb is lesser the RPO/RTO, more amount is required to keep this SLA.
+
+============
+
+https://docs.microsoft.com/en-us/azure/site-recovery/site-recovery-overview#:~:text=RTO%20and%20RPO%20targets,30%20seconds%20for%20Hyper%2DV.
+
+https://www.examtopics.com/exams/microsoft/az-303/view/1/

@@ -1,0 +1,28 @@
+
+1. Azure load balancer
+Regional
+Global
+VNET Specific
+Layer 4
+
+2. App gateway
+Regional
+Layer7 (WAF)
+Path based routing
+Multi Site routing
+SSL Termination
+
+
+3. Azure traffic manager (ATM)
+Geo-location
+DNS to load balance
+
+4. Azure front door
+Geo-location
+Layer 7 load balancer (WAF)
+Path based routing
+WAF
+
+
+https://www.contoso.com
+https://www.fabricam.com

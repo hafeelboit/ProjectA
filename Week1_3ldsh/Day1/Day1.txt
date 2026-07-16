@@ -1,0 +1,375 @@
+Agenda Day 1
+=============
+1. MS Azure Basics--Subscription, Resource Groups, Resources
+2. Azure Networking
+a. IP Addressing Concepts and Virtual Networks
+b. VNET Peering.
+=================================================================
+
+Free azure subs:
+
+$200 credit for a month
+
+Convert to pay az you go after a month free trial
+To create free account:
+https://azure.microsoft.com/en-us/free
+
+Pay As go account:
+
+
+On premise
+
+1. Capital Expenditure
+2. Operational Expenditure
+
+
+In cloud
+
+1. Operational Expenditure
+
+Azure has multiple regions
+
+Each region has multiple data centers (Availability zones)
+
+You can choose one of regions: and then deploy your resources in that region in multiple data centers 
+so that you can get the high availability of your apps that you are running in azure.
+
+
+**********Subscriptions**********
+================================
+Every azure subscription will be assigned a unique subscription id. Subscription id will be useful to make any API calls to azure cloud platform.
+
+Why multiple azure subscriptions?
+1. For different set of environments ex. dev/ qa/ prod, etc.
+2. To segregate access to set of vendors to a particular subscription
+for segregating resources ex. I want to use 1 azure account for internal resources, 1 azure account 
+for my partner1, 1 account for partner2, and so on
+
+
+Why multiple subscriptions?
+I want to manage my resources efficiently for every different environment.
+Development
+QA
+PRODUCTION
+
+
+===============
+
+*********Deployment models*********
+
+
+1. ARM Model: resource manager model: latest model of deployment of resources on azure
+
+	    - based on JSON (Java script object notation)
+				     
+ 	    - Automation is much easy
+				      
+	    - You can deploy multiple resources at a time
+				      
+	    - You can deploy a complete solution in one go (App: 3 tier app: front end tier, middile tier, backend tier -----> ARM temmplate)
+
+
+
+2. Classic model: ASM (Azure service manager/classic model): older method of deployment of resources on azure
+		- XML Schema
+							    
+		- Automation is bit difficult
+							    
+		- You had to deploy one resource at a time
+
+
+============
+***********Methods of deploying resources*********
+====================================================
+1. By using portal
+2. Using cloudshell (1. Bash 2. PowerShell)
+3. PowerShell installed on your machine (You have to install Az module of POWERSHELL)
+4. ARM templates: You create ARM templates that are based on JSON language that helps you to create resources in one go by using a template.This is one of the most efficient method to create resources.
+5. Terraform/Ansible/Chef/Puppet: DevOps tools (Configuration management Tool)
+6. SDKs provided by Azure for different langugages.
+=================================================================
+
+
+Resource group: logical container where you can store any resources and segragate based on the projects
+
+project1----> RG1
+	- Manager1
+	-Team member1, Team member2
+
+Project2---->RG2
+	-Manager2
+        - TM3, TM4
+
+
+You can control access to the resources easily this way.Access control will be much easier with resource groups
+
+
+
+RG: Location (ex. east us)
+can contain resources from various other locations.
+
+EX1
+RG1---> East us
+          -TM1 West US-----------------> STG Account1 --> West US
+
+	  -TM2 Europe location----------> STG ACt2--> Europe location 
+
+Resources can be from any location
+ex of different resources can be a VM, Storage accnt, Virtual network, subnet, public IP, NIC card
+
+RG-Project1 ----> East US------------------> grant project1 users access at RG level
+       VM1 ----> East US
+       VM2-----> Southeast asia
+       VM3-----> West europe
+
+
+============
+
+
+Basics of networking
+====================
+
+IPv4
+32 bit address
+4 octets, each octet carries 8 bits=32 bits
+
+A.B.C.D
+192.168.0.4 ---> IPv4 address
+
+Private IP Address: It is used in VNET
+10.0.0.0/8
+172.16.0.0/12
+192.168.0.0/16
+
+2 Types of IP Addresses
+1. Public IP: USED Over internet. Which is routable over internet
+2. Private IP: used within private network. (Intranet)
+
+Private IP address example:
+
+
+Private IP addresses in Azure
+
+10.0.0.0/8
+172.16.0.0/12
+192.168.0.0/16
+
+
+CIDR Block: It is nothing but a block  of an IP Address (range of IPs)
+
+192.168.0.0/24 ---> CIDR Block
+
+/24--> subnet mask
+
+1. What is the overall IP address range in this network?
+2. What is the usable IP range in this network?
+3. What is the subnet mask representation?
+
+
+overall IP address range in this network = 2^n
+
+n = IPv4 = 32 bit address = 32 - 24 = 8 
+
+overall IP address range in this network = 2^n = 2^8 = 256 : 192.168.0.0 - 192.168.0.255
+
+
+usable IP range in this network = 2^n - 2
+
+why -2?
+1. First address is network address
+2. last address is broadcast address
+
+
+usable IP range in this network = 2^n - 2= 256 -2 = 254: 192.168.0.1 -  192.168.0.254
+
+24 = 8+8+8+0
+
+subnet mask representation
+
+128 64 32 16 8 4 2 1     128 64 32 16 8 4 2 1      128 64 32 16 8 4 2 1      128 64 32 16 8 4 2 1
+1   1  1  1  1 1 1 1      1   1  1  1 1 1 1 1       1   1  1 1  1 1 1 1      0   0   0 0  0 0 0 0
+
+255                               255                255                            0
+
+255.255.255.0
+
+Subnet mask can be helpful to find out the addresses in a particular network.
+============================
+
+10.0.0.0/23
+
+n = 32 - 23 = 9
+
+1. What is the overall IP address range in this network? = 2^n = 2^9 = 512: 10.0.0.0 - 10.0.0.255 - 256
+ 									    10.0.1.0 - 10.0.1.255 - 256
+
+10.0.0.0 - 10.0.1.255------------overall ip range
+
+
+2. What is the usable IP range in this network? = 2^n - 2 = 512 - 2 = 510
+
+							10.0.0.1 - 10.0.1.254
+
+3. What is the subnet mask representation?
+
+
+23 = 8+8+7+0
+
+128 64 32 16 8 4 2 1     128 64 32 16 8 4 2 1      128 64 32 16 8 4 2 1      128 64 32 16 8 4 2 1
+1    1  1 1  1 1 1 1      1   1  1  1 1 1 1 1       1   1  1  1 1 1 1 0       0   0 0  0  0 0 0 0
+255                        255                       254                          0
+
+255.255.254.0
+============
+
+Azure networking
+
+overall IP address range in this network = 2^n
+
+usable IP range in this network = 2^n - 5
+
+Why -5?
+1. Network address
+2. Broadcast
+3. 1 Address is a DHCP Address
+4. 1 address is a router
+5. 1 address MS reserves for future use
+=====
+
+
+today = 100 servers
+future = 100 servers (10 years down the line)
+Departments = 4
+
+Total address = 100+100 = 200 servers x4 = 800 servers
+
+
+/24 = 2^n = 2^8 = 256
+/23 = 2^n = 2^9 = 512
+
+/22 = 2^10 = 1024/4 = 256 (each subnet/department)
+
+256 = /24
+
+Network = /22
+	Subnets = /24
+
+
+10.0.0.0
+172.16.0.0
+192.168.0.0
+
+VNET = 10.0.0.0/22
+VNET = 172.16.0.0/22
+VNET = 192.168.0.0/22
+
+192.168.0.0 -192.168.0.255 --- 256 --- SN1 --- 5 addresses will subtracted from each subnet --- vm1  (192.168.0.4 - 192.168.0.254)
+
+192.168.1.0 - 192.168.1.255 -- 256  --- SN2 ---5 -- vm2  (192.168.1.4 - 192.168.1.254)
+192.168.2.0 - 192.168.2.255 -- 256 --- SN3 ---5  ---  (192.168.2.4 - 192.168.2.254)
+192.168.3.0 - 192.168.3.255 - 256 --- SN4 ---5  ----  (192.168.3.4 - 192.168.3.254)
+
+
+----------------------------------------------------------
+
+----------------------------------------------------------
+My today's requirement = 200 hosts
+future = 20 hosts
+Departments = 2
+
+overall requirement: 200+20 = 220x2 = 440 hosts
+
+
+/24 = 256
+/23 = 512/2 = 256
+
+172.16.0.0/23 --- vnet
+
+172.16.0.0 - 172.16.0.255---256 ----sn1---- 172.16.0.0/24------vm1---172.16.0.4 - 172.16.0.254---251
+172.16.1.0 - 172.16.1.255---256 ----sn2----172.16.1.0/24---------------vm2--172.16.1.4 - 172.16.1.254
+--------------------------------
+512 
+
+----------------------------------------------------------------------------------
+
+My today's requirement = 50 hosts
+future = 100 hosts
+Departments = 9
+
+Overall requirement=150x9=1350 hosts
+
+/24 = 256
+/23 = 512
+/22 = 1024
+/21 = 2048 = 2048/9 = 227.56
+
+/20 = 4096 =4096-2304=1792
+for subnets
+/24=256= 256x9= 2304
+
+
+===============================================
+
+/30 
+
+4-5=-1
+
+/29
+8-5 =3
+
+==================================================================
+
+
+Vnet peering
+●	Regional VNet peering connects Azure virtual networks in the same region.
+
+●	Global VNet peering connects Azure virtual networks in different regions. When creating a global peering, the peered virtual networks can exist in any Azure public cloud region or China cloud regions, but not in Government cloud regions. You can only peer virtual networks in the same region in Azure Government cloud regions.
+
+
+
+VNET-VNET PEERING:
+	- You can setup this between 2 virtual networks on azure platform.
+	- VNETS can be in same region or in different region
+	- If in same region (local peering connection/regional vnet peering)
+	- If in different region (global vnet peering)
+	- CIDR blocks should be unique to setup peering.
+	- Traffic will flow over private network (using azure backbone network)
+
+
+- VNET1 (10.104.0.0/16) SN1: 10.104.0.0/24 ---> VM1----------> EAST US------> RG1-----> 10.104.0.4
+-  VNET2 (192.168.0.0/16) SN2: 192.168.0.0/24 ---> VM2---> WEST US------> RG2-----> 192.168.0.4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

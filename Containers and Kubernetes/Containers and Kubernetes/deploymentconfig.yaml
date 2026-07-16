@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-deployment1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myaksapp-pod1
+  template:
+    metadata:
+      labels:
+        app: myaksapp-pod1
+    spec:
+      nodeSelector:
+        "beta.kubernetes.io/os": linux
+      containers:
+      - name: myaksapp-container
+        image: myacr00009.azurecr.io/samples/nginx:latest
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-service1
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+  selector:
+    app: myaksapp-pod1

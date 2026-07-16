@@ -1,0 +1,110 @@
+Agenda Day 4
+=============
+1. Azure DNS Zones
+2. Linux VMs
+3. Application Gateway
+4. Traffic Manager
+======================
+
+DNS: Domain name service/system
+
+Helps you to resolve names to the IP Addresses
+
+Public IP: used over internet
+
+Private IP Addresses: used in your local environment/Company network.
+
+Public DNS: Resolve domain names over internet
+
+facebook.com
+
+Private DNS: Resolves domain names in local environment/intranet/company network.
+
+
+Azure DNS: Helps to to resolve domain names to IP addresses
+
+SOA: Start of Authority record: Primary DNS Server that is responsible for domain name resolution
+NS: Name server record: Primary + secondary DNS Server.
+
+A: Host record: resolves name to IP address
+
+CNAME: Canonical name record: 
+
+www > cloudcampus.ml > www.cloudcampus.ml
+
+MX: Mail server
+
+TXT: Text record: confirm that you own this domain
+
+
+
+
+
+
+
+
+
+
+Linux machines: connect via aputty
+Windows machines: connect via rdp
+
+Generate key pair: pem key
+
+Windows: convert the key to ppk format
+
+Linux: directy connect with pem key
+
+
+1. Azure load balancer
+Regional
+Global
+VNET Specific
+Layer 4
+
+2. App gateway
+Regional
+Layer7 (WAF)
+Path based routing
+Multi Site routing
+SSL Termination
+
+
+scenario
+
+TCS/UDP: Azure Load balancer now supports lb across same region+across different regions.
+
+Layer 4 of OSI layer
+=======================
+
+scenario 2
+
+Load balancer/ WAF Service /HTTP/HTTPS/SSL termination/Path  based routing/domain based routing: In same region
+
+Application Gateway
+
+Layer 7 of OSI layer
+=================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

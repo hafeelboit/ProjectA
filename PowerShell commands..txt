@@ -1,0 +1,24 @@
+Install-Module -Name Az
+
+Import-Module -Name Az
+
+
+Login-AzAccount
+
+Select-AzSubscription -SubscriptionId 'Provide your subscription id here'
+
+New-AzResourceGroup -Name rg2 -Location 'East US'
+
+
+User below if you face issues i.e. running script is disabled on this system/machine.
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
+
+
+Get-AzSbscription
+
+//To see the Subscription
+
+
+
+
+

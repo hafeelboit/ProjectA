@@ -1,0 +1,80 @@
+******Exam Tips*************
+
+1. Creating VM
+2. Add hard disk (20 GB)
+3. Creating VNET Peering
+4. Creating vnet to vnet connection using vpn gateways ----> 45 mins
+5. MCQs (5)
+6. 45-48 questions will be lab based (if there will be any)
+7. Total  65 questions (if objectives based)
+8. 3 hour exam
+10. Create scale sets
+12. Webapp
+13. Create user in azure ad, assign P2 license to user in azure ad
+14. Set up MFA for users
+15. 70% to pass exam. You should score atleast 720 to pass out of 1000
+16. No negative marking
+17. Objective based 65 questions
+18. assign public IP to VM
+19. Assign static private IP to VM
+20. Creating role based access control in Azure at subscription level/rg level (Giving contributor access to user at resource group level or subscription level)
+21. Question on Resource locks (can I move resource if there is read only lock applied? No;  Can I move resource if there is delete lock applied: yes; ): Understand difference between read lock vs delete lock
+22. Question on private DNS : user created private dns and and is facing issues with auto registration of new servers in private dns: Issue is user has to register enable auto registration in private dns.
+23. remember high level steps for File sync (exam objective based question)
+24. Question on NSG: There are 2 subnets sn1 with vm1 and sn2 with vm2. In NSG diagram, sn2 has an NSG which has port 3389 opened but sn1 NSG doesnt have 3389 port opened. Which VM can you connect from internet? Can you connect VM1 from VM2?
+25. Site to site connectivity high level steps (objective based)
+26. Question on backup VMs. : Just remember you can only backup resource from an RSV if the resource exist in same region as RSV is in.
+27. Remember only a global admin can create users in Azure AD.
+28. How many max fault domains and update domains can you configure? (Ans:3 and 20)
+29. File share works on which protocol? (SMB 445) 
+30. User needs to allow access to storage account from specific networks where can you change settings? : In firewall and virtual network settings.
+
+
+
+The high-level view of the skills measured in the exam AZ104:
+
+Manage Azure identities and governance (15-20%)
+Implement and manage storage (10-15%)
+Deploy and manage Azure compute resources (25-30%)
+Configure and manage virtual networking (30-35%)
+Monitor and back up Azure resources (10-15%)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

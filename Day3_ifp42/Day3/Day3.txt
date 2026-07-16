@@ -1,0 +1,27 @@
+Agenda Day 3
+============
+1. Availability Sets
+2. Availability Zones
+3. Azure Load Balancer.
+===========================
+
+===================
+
+1. AVSET
+
+When I create 2 VMs in the AV set, I need not have to worry about the unplanned maintenance AS WELL AS any planned mainetannce activity.
+
+You should create atleast 2 VMs in the AVSET, when you do this MS, will do 2 things for us. (99.95% availability gurantee)
+
+1. They will place these 2 VMs in 2 different racks. Its taking care of any unplanned maintenance activity. These  different rack  of servers is called as fault domains.
+2. They will place these 2 VMs in different Update domains.
+
+AV Set: high availability it automatically takes care of fault domains and update domains.
+
+
+FD = 3 (Max) UD = 20 (Max)
+100 VMs
+
+Due to a unplanned maintenance activity:100/3 = 33.33% of VMs (approx 33 VMs can go down) and my workload will still be functioning with 66.66% of VMs (67 VMS)
+
+Due to a planned maintenance activity:100/20 = 5% of VMs (approx 5 VMs can go down) and my workload will still be functioning with 95% of VMs (95 vms)

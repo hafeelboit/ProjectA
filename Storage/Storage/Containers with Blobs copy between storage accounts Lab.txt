@@ -1,0 +1,120 @@
+Deploy an Azure VM by using an Azure Resource Manager template
+
+Labfiles\Module_03\Implement_and_Manage_Storage\az-100-02_azuredeploy.json.
+
+Subscription: the name of the subscription you are using in this lab
+
+Resource group: the name of a new resource group az1000201-RG
+
+Location: the name of the Azure region which is closest to the lab location and where you can provision Azure VMs
+
+Vm Size: use Standard_DS1_v2 or Standard_DS2_v2, based on the instructor's recommendations
+
+Vm Name: az1000201-vm1
+
+Admin Username: Student
+
+Admin Password: Pa55w.rd1234
+
+Virtual Network Name: az1000201-vnet1
+-----------------
+
+Exercise 1: Implement and use Azure Blob Storage
+
+RG Name: az1000202-RG
+
+Performance: Standard
+
+Account kind: Storage (general purpose v1)
+
+Replication: Locally-redundant storage (LRS)
+
+Storage account name: mystaceus001
+---------------
+
+RG Name: az1000203-RG
+
+Storage account name: mystaceus002
+
+Performance: Standard
+
+Account kind: StorageV2 (general purpose v2)
+
+Access tier: Hot
+
+Replication: Geo-redundant storage (GRS)
+--------------------
+
+Task 2: Review configuration settings of Azure Storage accounts
+
+---------------------
+
+Task 3: Manage Azure Storage Blob Service
+
+First storage account: mystaceus001
+
+Containers> az1000202-container
+
+upload Labfiles\Module_03\Implement_and_Manage_Storage\az-100-02_azuredeploy.json and Labfiles\Module_03\Implement_and_Manage_Storage\az-100-02_azuredeploy.parameters.json
+
+----------------
+Task 4: Copy a container and blobs between Azure Storage accounts
+
+Open CloudShell
+
+$containerName = 'az1000202-container'
+$storageAccount1Name = (Get-AzStorageAccount -ResourceGroupName 'az1000202-RG')[0].StorageAccountName
+$storageAccount2Name = (Get-AzStorageAccount -ResourceGroupName 'az1000203-RG')[0].StorageAccountName
+$storageAccount1Key1 = (Get-AzStorageAccountKey -ResourceGroupName 'az1000202-RG' -StorageAccountName $storageAccount1Name)[0].Value
+$storageAccount2Key1 = (Get-AzStorageAccountKey -ResourceGroupName 'az1000203-RG' -StorageAccountName $storageAccount2Name)[0].Value
+$context1 = New-AzStorageContext -StorageAccountName $storageAccount1Name -StorageAccountKey $storageAccount1Key1
+$context2 = New-AzStorageContext -StorageAccountName $storageAccount2Name -StorageAccountKey $storageAccount2Key1
+
+
+
+
+New-AzStorageContainer -Name $containerName -Context $context2 -Permission Off
+(Note: This command creates a new container with the matching name in the second storage account)
+
+
+
+$containerToken1 = New-AzStorageContainerSASToken -Context $context1 -ExpiryTime(get-date).AddHours(24) -FullUri -Name $containerName -Permission rwdl
+$containerToken2 = New-AzStorageContainerSASToken -Context $context2 -ExpiryTime(get-date).AddHours(24) -FullUri -Name $containerName -Permission rwdl
+(Note: These commands generate SAS keys that you will use in the next step to copy blobs between two containers.)
+
+
+
+azcopy cp $containerToken1 $containerToken2 --recursive=true
+(Note: This command uses the AzCopy utility to copy the content of the container between the two storage accounts.)
+
+
+
+----------------
+
+
+
+Task 5: Use a Shared Access Signature (SAS) key to access a blob
+
+Second storage account> containers
+On the az-100-02_azuredeploy.json blade, copy the value of the URL property.
+
+Open url in browser
+Note: The browser will display the ResourceNotFound. This is expected since the container has the Public access level set to Private (no anonymous access).
+
+On the az-100-02_azuredeploy.json, create SAS
+Permissions: Read
+
+Start date/time: specify the current date/time in your current time zone
+
+Expiry date/time: specify the date/time 24 hours ahead of the current time
+
+Allowed IP addresses: leave blank
+
+Allowed protocols: HTTP
+
+Signing key: Key 1
+
+
+
+
+

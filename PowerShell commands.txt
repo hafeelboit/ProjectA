@@ -1,0 +1,41 @@
+Install-Module -Name Az
+
+Import-Module -Name Az
+
+
+Login-AzAccount
+
+Select-AzSubscription -SubscriptionId 'Provide your subscription id here'
+
+New-AzResourceGroup -Name rg2 -Location 'East US'
+
+
+User below if you face issues i.e. running script is disabled on this system/machine.
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
+
+
+
+
+
+
+Install-Module -Name Az -AllowClobber
+
+
+To run ARM template through Powershell
+
+New-AzResourceGroupDeployment -ResourceGroupName $rgName -TemplateFile $HOME/az104-05-vnetvm-template.json -TemplateParameterFile $HOME/az104-05-vnetvm-parameters.json
+
+
+
+
+
+Installing Azure Powershell if issue persists, follow this link to troubleshoot
+================================================================================
+
+https://docs.microsoft.com/en-us/powershell/azure/install-az-ps?view=azps-4.6.1
+
+To install nuget
+==================
+
+https://www.alitajran.com/unable-to-install-nuget-provider-for-powershell/
+

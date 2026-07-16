@@ -1,0 +1,15 @@
+AZ 104 Study Guide
+====================
+https://www.thomasmaurer.ch/2020/03/az-104-study-guide-azure-administrator/
+
+AZ 104 Github link
+====================
+https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/tree/master/Instructions/Labs
+
+
+AZ103/104 Exam Preparation document link
+===========================================
+https://drive.google.com/file/d/1g1wCXMySSP40xdXI3DbiZ7ytzCx4zSKX/view?usp=sharing
+
+
+https://www.examtopics.com/exams/microsoft/az-104/view/

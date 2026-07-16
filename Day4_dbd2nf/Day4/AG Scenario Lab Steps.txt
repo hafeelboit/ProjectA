@@ -1,0 +1,47 @@
+1. Create 1 VNET with 3 subnets
+2. VNET1: 192.168.0.0/16
+SN1: 192.168.1.0/24: VM1, VM2: learnazure.ml
+SN2: 192.168.2.0/24: VM3, VM4: cloudsimpli.ga
+AGSN: 192.168.0.0/24
+3. Create 2 VMs in SN1 : Windows server 2016 Gen 1: DS1-V2 as size
+Create 2 VMs in SN2 : Windows server 2016 Gen 1: DS1-V2 as size
+
+4. Run on VM1 and VM2
+Install-WindowsFeature -name Web-Server -IncludeManagementTools 
+remove-item 'C:\\inetpub\\wwwroot\\iisstart.htm'
+Add-Content -Path 'C:\\inetpub\\wwwroot\\iisstart.htm' -Value $('Hello World from learnazure.ml from ' + $env:computername)
+
+=======================
+Run on VM3 and VM4
+Install-WindowsFeature -name Web-Server -IncludeManagementTools 
+remove-item 'C:\\inetpub\\wwwroot\\iisstart.htm'
+Add-Content -Path 'C:\\inetpub\\wwwroot\\iisstart.htm' -Value $('Hello World from cloudsimpli.ga from ' + $env:computername)
+
+
+5. Create 2 DNS Zones with your public DNS names.
+learnazure.ml
+cloudsimpli.ga
+
+6. Copy NS records from DNS Zone and put it to freenom.
+
+7. Create an application gateway with standard v2 as option and AGSN is where we will place  our app gateway in.
+
+8. Create public ip with some name.
+
+9. Add 2 backend pools one for each website.
+
+learnazure.ml-bepool1: add 2 VMs, VM1 and VM2
+
+cloudsimpli.ga-bepool1: add 2 VMs, VM3 and VM4
+
+10. Next, we will add routing rules where we will create 2 listeners with 2 routing rules and 2 http settings one for each website.
+
+11. Create an app gateway.
+
+12. Now, copy public IP of app gateway and create an A record in DNS Zone mapped to each DNS zone.
+
+13. Test the app by copying DNS names in browsers.
+
+===============
+
+Traffic manager only works on public/routable DNS names.
